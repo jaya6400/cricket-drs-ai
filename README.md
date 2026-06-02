@@ -52,21 +52,31 @@
 - Google API Key (Gemini Live access)
 - Stream API Key + Secret
 
-### 1. Clone & Install
+### 1. Clone & Setup Vision-Agents SDK
 
 ```bash
-git clone https://github.com/jaya6400/Vision-Agents.git
+git clone https://github.com/GetStream/Vision-Agents.git
 cd Vision-Agents
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e agents-core
 pip install -e plugins/getstream
 pip install -e plugins/ultralytics
-cd examples/09_cricket_umpire
+```
+
+### 2. Clone Cricket DRS AI
+
+```bash
+cd ..
+git clone https://github.com/jaya6400/cricket-drs-ai.git
+cd cricket-drs-ai
+source ../Vision-Agents/.venv/bin/activate  # Windows: ..\Vision-Agents\.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Environment Variables
+### 3. Environment Variables
 
-Create `.env` in `examples/09_cricket_umpire/`:
+Create `.env`:
 
 ```env
 GOOGLE_API_KEY=your_google_api_key
@@ -74,16 +84,15 @@ STREAM_API_KEY=your_stream_api_key
 STREAM_API_SECRET=your_stream_api_secret
 ```
 
-Create `.env` in `examples/09_cricket_umpire/frontend/`:
+Create `.env` in `frontend/`:
 
 ```env
 VITE_STREAM_API_KEY=your_stream_api_key
 ```
 
-### 3. Run
+### 4. Run
 
 ```bash
-cd examples/09_cricket_umpire
 bash run.sh
 ```
 
@@ -93,7 +102,7 @@ This starts:
 - Review API on `http://localhost:8002`
 - Frontend on `http://localhost:5173`
 
-### 4. Usage
+### 5. Usage
 
 1. Open `http://localhost:5173`
 2. Click **Start DRS Session**
@@ -107,13 +116,12 @@ This starts:
 ## 🗂 Project Structure
 
 ```
-examples/09_cricket_umpire/
-├── cricket_umpire.py      # Main agent + FastAPI review endpoint
-├── cricket_umpire.md      # Gemini instructions (DRS rules)
-├── token_server.py        # JWT auth server
-├── run.sh                 # One-command startup
-├── requirements.txt       # Python dependencies
-└── frontend/
+cricket_umpire.py      # Main agent + FastAPI review endpoint
+cricket_umpire.md      # Gemini instructions (DRS rules)
+token_server.py        # JWT auth server
+run.sh                 # One-command startup
+requirements.txt       # Python dependencies
+frontend/
     └── src/
         ├── App.jsx        # React UI
         └── App.css        # DRS styling
